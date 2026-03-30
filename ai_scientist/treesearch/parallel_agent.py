@@ -470,7 +470,7 @@ class MinimalAgent:
                 "Take the Memory section into consideration when proposing the design. ",
                 "The solution sketch should be 6-10 sentences. ",
                 "Don't suggest to do EDA.",
-                "Make sure to create synthetic data if needed.",
+                "DO NOT create or use synthetic data. All input data is provided in the `input/` directory. If data files are missing, raise an error and abort — do not substitute synthetic values.",
                 "",
             ],
             "Evaluation Metric(s)": self.evaluation_metrics,
@@ -1440,6 +1440,14 @@ class ParallelAgent:
         working_dir = os.path.join(workspace, "working")
         os.makedirs(working_dir, exist_ok=True)
 
+        # Symlink workspace_dir/input/ into this process workspace so agents
+        # can reliably find data at ./input/ regardless of find_data_dir() logic.
+        input_src = os.path.join(os.path.dirname(workspace), "input")
+        input_dst = os.path.join(workspace, "input")
+        if os.path.isdir(input_src) and not os.path.lexists(input_dst):
+            os.symlink(os.path.abspath(input_src), input_dst)
+            print(f"Process {process_id}: symlinked input/ -> {input_src}")
+
         if gpu_id is not None:
             os.environ["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
             logger.info(f"Process {process_id} assigned to GPU {gpu_id}")
@@ -1880,7 +1888,7 @@ class ParallelAgent:
                     "1. Identify ONE specific component/feature to ablate",
                     "2. Ensure the ablation is different from previous completed or running attempts",
                     "3. The ablation should be a new idea, not a variation of previous ideas",
-                    "4. If you have only used a single synthetic dataset throughout the experiment, one of your ablations should be to use multiple synthetic datasets (at least 3 different datasets)",
+                    "4. DO NOT ablate using synthetic data — all ablations must use the real observational data provided in the `input/` directory",
                 ]
             },
             "Response format": (

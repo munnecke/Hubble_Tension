@@ -297,13 +297,39 @@ def annotate_history(journal, cfg=None):
 
 
 def overall_summarize(journals, cfg=None):
+    import re
     from concurrent.futures import ThreadPoolExecutor
+
+    # Group journals by main stage number (1-4), keeping the last sub-stage per main stage
+    stage_map = {}
+    for stage_name, journal in journals:
+        try:
+            numbers = [int(n) for n in re.findall(r'\d+', str(stage_name))]
+            if numbers:
+                main_num = numbers[0]
+                # Keep overwriting so we get the last sub-stage for each main stage
+                stage_map[main_num] = (stage_name, journal)
+        except Exception:
+            pass
+
+    # Build exactly 4 ordered stage tuples; use empty Journal for missing stages
+    ordered = []
+    for i in range(1, 5):
+        if i in stage_map:
+            ordered.append(stage_map[i])
+        else:
+            ordered.append((f'stage_{i}', Journal()))
 
     def process_stage(idx, stage_tuple):
         stage_name, journal = stage_tuple
         annotate_history(journal, cfg=cfg)
         if idx in [1, 2]:
             best_node = journal.get_best_node(cfg=cfg)
+            if best_node is None:
+                return {
+                    "best node": None,
+                    "best node with different seeds": [],
+                }
             # get multi-seed results and aggregater node
             child_nodes = best_node.children
             multi_seed_nodes = [
@@ -338,7 +364,9 @@ def overall_summarize(journals, cfg=None):
             ]
             return [get_node_log(n) for n in good_leaf_nodes]
         elif idx == 0:
-            if cfg.agent.get("summary", None) is not None:
+            if not journal.nodes:
+                return {"Experiment_description": "No experiments run", "Significance": "", "Description": "", "List_of_included_plots": [], "Key_numerical_results": []}
+            if cfg is not None and cfg.agent.get("summary", None) is not None:
                 model = cfg.agent.summary.get("model", "")
             else:
                 model = "gpt-4o-2024-08-06"
@@ -351,9 +379,9 @@ def overall_summarize(journals, cfg=None):
     with ThreadPoolExecutor() as executor:
         results = list(
             tqdm(
-                executor.map(process_stage, range(len(list(journals))), journals),
+                executor.map(process_stage, range(4), ordered),
                 desc="Processing stages",
-                total=len(list(journals)),
+                total=4,
             )
         )
         draft_summary, baseline_summary, research_summary, ablation_summary = results

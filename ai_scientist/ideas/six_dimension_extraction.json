@@ -1,0 +1,62 @@
+[
+    {
+        "Name": "dynamic_structure_adversarial_defense",
+        "Title": "Dynamic Neural Network Structures for Enhanced Adversarial Attack Prevention",
+        "Short Hypothesis": "Dynamic adaptation of neural network structures in response to detected adversarial threats can significantly improve robustness against attacks.",
+        "Related Work": "Current research predominantly focuses on static neural network architectures for adversarial attack prevention, such as those using attention mechanisms (Sim et al., 2025) or generative adversarial networks (Alajlan & Almasri, 2025). These methods, while effective to an extent, often fail to adapt to the dynamic nature of adversarial attacks that evolve over time. Our approach differs by introducing a dynamic structural adaptation mechanism within the neural network itself, allowing it to change its architecture in real-time as a defense mechanism.",
+        "Abstract": "Adversarial attacks pose a significant threat to the robustness of deep learning models. Traditional methods of adversarial defense often rely on static model architectures, which can be limited in their ability to adapt to evolving attack strategies. This proposal introduces a novel approach to adversarial defense through the use of dynamic neural network structures. By enabling neural networks to alter their architecture in response to detected adversarial inputs, we hypothesize that robustness against such attacks can be significantly improved. The proposed system will utilize a meta-controller network that monitors incoming data and decides on architectural adjustments based on detected threat levels. Preliminary simulations suggest that such dynamic adaptations can lead to a decrease in attack success rates. We will conduct experiments on standard datasets like CIFAR-10 and ImageNet, comparing the performance of dynamic architectures against static counterparts. We will evaluate the models on metrics such as attack success rate, computational efficiency, and model accuracy.",
+        "Experiments": [
+            "Develop a dynamic neural network architecture with a meta-controller to adjust the network structure.",
+            "Test the dynamic architecture on CIFAR-10 and ImageNet datasets against common adversarial attacks such as FGSM and PGD.",
+            "Measure the attack success rate, computational efficiency, and accuracy of the dynamic structure compared to static architectures.",
+            "Evaluate the adaptability of the architecture by introducing new types of adversarial attacks and observing structural changes."
+        ],
+        "Risk Factors and Limitations": "One potential risk is the computational overhead associated with dynamically adjusting network structures, which could impact real-time applications. Additionally, the meta-controller's decision-making capabilities must be robust enough to handle a wide variety of adversarial inputs without degrading performance on legitimate data."
+    },
+    {
+        "Name": "adaptive_dynamic_mtl",
+        "Title": "Adaptive Dynamic Multi-Task Learning with Real-Time Knowledge Transfer Optimization",
+        "Short Hypothesis": "Incorporating real-time adaptive knowledge transfer mechanisms in multi-task learning can significantly improve task performance and prevent negative transfer through dynamic adjustment of task relationships.",
+        "Related Work": "Recent studies, such as 'Adaptive and Dynamic Knowledge Transfer in Multi-task Learning with Attention Networks' (Ma & Tan, 2020) and 'Task Dynamic-Synergistic Skill Adaptation' (Yao et al., 2026), emphasize adaptive modeling of task relationships and task-specific skill adaptation. However, these methods often predefine task relationships or lack real-time adjustments, limiting responsiveness to changing task dynamics. Our proposal introduces a mechanism for real-time adaptation, distinguishing it from existing models by providing dynamic knowledge transfer optimization.",
+        "Abstract": "Multi-task learning (MTL) has emerged as a powerful approach for leveraging shared knowledge across related tasks. However, existing methods often face challenges in dynamically adapting to varying task relationships and knowledge transfer needs. This proposal introduces a novel adaptive dynamic MTL framework that incorporates real-time knowledge transfer optimization. By utilizing attention-based mechanisms and adaptive task relationship modeling, our framework dynamically adjusts the flow of knowledge between tasks, optimizing task performance and minimizing negative transfer. Unlike traditional models with fixed task relationships, our approach responds to real-time task dynamics, allowing for more effective and nuanced learning. We will evaluate our framework on benchmark datasets such as CIFAR-100 and Cityscapes, measuring improvements in task accuracy, negative transfer reduction, and computational efficiency. This research aims to establish a more responsive and effective MTL paradigm, advancing the field through innovative dynamic adaptation techniques.",
+        "Experiments": [
+            "Develop a multi-task learning framework with real-time adaptive knowledge transfer mechanisms using attention-based models.",
+            "Test on CIFAR-100 and Cityscapes datasets, assessing task accuracy and reduction in negative transfer.",
+            "Implement a dynamic task relationship modeling component to adjust knowledge flow in real-time.",
+            "Compare against static relationship models to demonstrate improvements in task performance and computational efficiency."
+        ],
+        "Risk Factors and Limitations": "Potential challenges include increased computational complexity due to real-time adjustments, which could impact scalability. Additionally, the effectiveness of adaptive mechanisms depends on accurately modeling task relationships, which may vary across different domains and datasets."
+    },
+    {
+        "Name": "ai_augmented_creativity",
+        "Title": "AI-Augmented Creativity: Language Models as Cognitive Amplifiers",
+        "Short Hypothesis": "Interactive engagement with advanced language models can serve as a cognitive amplifier for human creativity, providing unique stimuli and perspectives that enhance creative processes and outputs.",
+        "Related Work": "While research has explored AI's role in generating creative works or enhancing educational environments (e.g., Lu et al., 2024; Park et al., 2025), these studies often focus on AI as an autonomous creator or as a tool for educational enhancement. Our proposal uniquely positions AI as a symbiotic partner in the personal creative process, emphasizing interactive engagement to directly augment individual creativity.",
+        "Abstract": "This research explores the potential of large language models (LLMs) as cognitive amplifiers that enhance human creativity. Unlike existing approaches that position AI as an independent creator or educational tool, our framework focuses on AI's role in directly augmenting individual creative processes. We hypothesize that interactive engagement with LLMs can provide users with novel stimuli and perspectives, thereby enhancing creative outputs. To validate this hypothesis, we propose the development of an AI-augmented creativity toolkit, leveraging LLMs to assist in brainstorming, idea generation, and refinement across various creative tasks. Human participants will engage in creative exercises with and without AI assistance, allowing for comparative analysis. We will assess the quality, originality, and diversity of creative outputs, alongside user satisfaction and perceived creativity enhancement. This research aims to redefine AI's role in creativity, highlighting its potential as a collaborative partner in human creative endeavors.",
+        "Experiments": [
+            "Development of AI-Augmented Creativity Toolkit: Create an interactive toolkit utilizing LLMs for creative task assistance.",
+            "Creative Session Trials: Conduct sessions where participants engage in tasks like writing and brainstorming with and without AI assistance.",
+            "Evaluation of Creative Outputs: Use metrics such as originality, diversity, and quality to evaluate creative outputs, supplemented by participant feedback on satisfaction and perceived creativity enhancement.",
+            "Comparative Analysis: Compare AI-assisted creative outputs with those from traditional methods to evaluate the impact of AI augmentation."
+        ],
+        "Risk Factors and Limitations": [
+            "Over-Reliance on AI: Users might become dependent on AI suggestions, potentially stifling their natural creativity.",
+            "Bias in AI Outputs: LLMs may introduce biases from training data, influencing creative processes.",
+            "Subjectivity in Evaluation: Creativity is subjective, making it challenging to establish objective evaluation metrics."
+        ]
+    },
+    {
+        "Name": "motivation_aware_rl",
+        "Title": "Motivation-Aware Reinforcement Learning: Integrating Psychological Theories into Reward Structures",
+        "Short Hypothesis": "Incorporating dynamic reward adjustments based on psychological theories of motivation, such as self-determination theory, can enhance agent performance and learning efficiency in reinforcement learning tasks.",
+        "Related Work": "Current research on intrinsic motivation in RL often involves static intrinsic reward signals or pre-trained models to enhance exploration (Latyshev et al., 2023; Davoodabadi et al., 2024). These approaches do not dynamically adapt the reward signals based on agent state and progress as informed by psychological theories. Our proposal distinguishes itself by integrating dynamic motivational adjustments informed by SDT into the RL framework, offering a novel way to influence agent behavior and learning outcomes.",
+        "Abstract": "Reinforcement learning (RL) typically relies on static reward structures that may not fully leverage the potential of motivational dynamics. Inspired by psychological theories such as self-determination theory (SDT), this research proposes a novel framework for motivation-aware RL. The framework introduces dynamic reward adjustments that consider the agent's current state, progress, and inherent motivational needs\u2014autonomy, competence, and relatedness. By embedding these motivational aspects into the reward structure, we hypothesize that agents can achieve improved performance and learning efficiency. This approach will be validated through experiments in grid-world and continuous control environments, comparing traditional RL with motivation-aware RL using metrics like learning speed, task completion rate, and adaptability to new tasks. This research aims to bridge psychological insights with RL, creating more adaptable and efficient learning agents.",
+        "Experiments": [
+            "Develop an RL framework incorporating SDT-based dynamic reward adjustments.",
+            "Conduct experiments in grid-world and continuous control tasks to compare motivation-aware RL against traditional RL.",
+            "Evaluate learning speed, task completion rate, and adaptability to new tasks as key performance metrics.",
+            "Assess the impact of different motivational factors (autonomy, competence, relatedness) on agent behavior and outcomes."
+        ],
+        "Risk Factors and Limitations": "Potential limitations include the complexity of accurately modeling motivational dynamics and the computational overhead of implementing dynamic reward adjustments. Additionally, the effectiveness of the approach may vary across different task types and environments, requiring careful tuning and validation."
+    }
+]

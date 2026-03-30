@@ -1,0 +1,80 @@
+[
+    {
+        "Name": "hubble_tension_transition",
+        "Title": "Agentic Exploration of Cosmological Phase Transitions in the Hubble Tension",
+        "Short Hypothesis": "The Hubble tension indicates a real physical signal of a cosmological phase transition detectable through AI-driven exploration of transition redshifts. MANDATORY: All experiments MUST use the real observational datasets available in the 'input/' directory (Pantheon+ SN Ia catalog, DESI DR1 BAO, Planck 2018 CMB, Cosmic Chronometers). Generating or using synthetic placeholder data is strictly forbidden — if real data cannot be loaded, the code must raise an error. The metric to maximize is neg_delta_bic = -(BIC_transition - BIC_ΛCDM); positive values mean the transition model beats ΛCDM.",
+        "Related Work": "Previous studies have proposed various dark energy models to explain the Hubble tension, often constrained to specific parametrizations like CPL. This work diverges by employing symbolic regression to uncover novel functional forms of dark energy evolution, and tests consistency across multiple probes, a method not extensively explored in prior research.",
+        "Abstract": "This research investigates whether the Hubble tension\u2014a significant discrepancy between early and late universe measurements\u2014signals a cosmological phase transition. We hypothesize that the universe undergoes a smooth transition, affecting dark energy's equation of state. Utilizing AI-driven methods, we explore a broad hypothesis space for transition models in w(z) and H\u2080(z). The proposal leverages REAL observational data: Pantheon+ SN Ia (1701 supernovae), DESI DR1 BAO measurements, and Planck 2018 compressed CMB likelihood, all available in the 'input/' directory. Key evaluation metrics are Bayesian evidence (ΔBIC) and multi-probe consistency. The primary metric is neg_delta_bic = -(BIC_transition - BIC_ΛCDM); values > 6 indicate strong evidence for a phase transition.",
+        "Experiments": [
+            "MANDATORY DATA REQUIREMENT: Load all data from the 'input/' directory. Files present: input/pantheon_plus/Pantheon+SH0ES.dat (1701 SNe Ia), input/desi_dr1_bao.json (DESI DR1 BAO), input/planck2018_compressed.json (Planck CMB shift parameters), input/cosmic_chronometers.npz (H(z) measurements). If any file is missing, raise an error — do NOT substitute synthetic data.",
+            "Step 1 — ΛCDM baseline: Fit H0, Om, M to the joint Pantheon+ + DESI BAO + Planck + CC dataset using scipy.optimize. Record chi2_ΛCDM and BIC_ΛCDM as the reference.",
+            "Step 2 — Grid scan over z*: For z* in np.linspace(0.1, 2.0, 80), fit the tanh transition model w(z) = w_inf + (w0 - w_inf)/(1 + exp((z-z*)/dz)) using Nelder-Mead with 8 parallel workers (multiprocessing.Pool with initializer). Find z* that minimizes chi2. Record neg_delta_bic = -(BIC_transition - BIC_ΛCDM) as the primary metric.",
+            "Step 3 — Multi-probe consistency: Repeat the z* grid scan using Pantheon+ only, DESI only, and CC only separately. Report whether the best-fit z* is consistent across probes — this is the key discriminant between new physics and systematics.",
+            "Step 4 — Sharp-transition limit (dz \u2192 0): Fix dz = 0.01 and scan z* to test first-order phase transition limit. This reduces the parameter count from 6 to 5, improving BIC penalty.",
+            "Step 5 — Alternative w(z) functional forms: Test Gaussian bump, double-step, power-law, and CPL parametrizations. Compare their ΔBIC against the tanh baseline.",
+            "Step 6 — Ablation study: Systematically remove one dataset at a time (no BAO, no CMB, no CC) and refit to quantify each probe's contribution to constraining z*."
+        ],
+        "Risk Factors and Limitations": [
+            "Potential overfitting in AI-driven models — use BIC (not chi2 alone) as the primary criterion.",
+            "Computational intensity of large-scale Bayesian model comparisons — use n_jobs=8 parallel workers.",
+            "Single-start Nelder-Mead may miss the global minimum — use grid scan over z* as the primary search strategy.",
+            "Interpretability challenges in symbolic regression outcomes.",
+            "Data limitations or biases affecting transition model detection."
+        ]
+    },
+    {
+        "Name": "cosmological_phase_transition_ai",
+        "Title": "AI-Driven Discovery of Cosmological Phase Transitions in Dark Energy Models",
+        "Short Hypothesis": "The Hubble tension signals a real cosmological phase transition detectable through AI-driven exploration of non-parametric dark energy models, offering new insights beyond traditional CPL approaches.",
+        "Related Work": "Previous studies have primarily used constrained parametrizations like CPL to model dark energy evolution. This proposal diverges by employing AI-driven symbolic regression to discover novel functional forms for dark energy without assuming specific parametric constraints, a method not extensively explored in the current literature.",
+        "Abstract": "This research investigates the hypothesis that the Hubble tension indicates a cosmological phase transition affecting dark energy's equation of state, w(z). Utilizing AI-driven symbolic regression, we aim to discover novel functional forms for w(z) beyond traditional parametric models like CPL. This approach leverages publicly available datasets such as Pantheon+ SN Ia, DESI BAO, and Planck CMB. Key evaluation metrics include Bayesian evidence, multi-probe consistency, and transition significance. By exploring a broad hypothesis space, this research seeks to provide evidence for new physics beyond the \u039bCDM model.",
+        "Experiments": [
+            "Baseline fitting using \u039bCDM and symbolic regression to establish reference metrics.",
+            "Exploration of non-parametric w(z) models using AI-driven methods.",
+            "Multi-probe consistency tests across SN Ia, BAO, and CMB datasets to detect transition redshift z*.",
+            "Evaluation of Bayesian evidence against \u039bCDM and detection of any preferred angular direction in the data."
+        ],
+        "Risk Factors and Limitations": [
+            "Potential overfitting in AI-driven models requiring careful validation.",
+            "Computational intensity of Bayesian model comparisons may necessitate optimization.",
+            "Challenges in interpreting symbolic regression outcomes require robust validation.",
+            "Data biases or limitations could affect detection of transition models."
+        ]
+    },
+    {
+        "Name": "ai_cosmological_phase_transition",
+        "Title": "AI-Driven Exploration of Cosmological Phase Transitions in Dark Energy",
+        "Short Hypothesis": "The Hubble tension represents a genuine cosmological phase transition, detectable through AI-driven symbolic regression exploring non-parametric dark energy models.",
+        "Related Work": "Existing research often uses constrained parametric models like CPL to study dark energy. This proposal uniquely applies symbolic regression to discover new functional forms for dark energy evolution, diverging from traditional approaches and leveraging AI to explore a wider hypothesis space.",
+        "Abstract": "This research proposes an AI-driven exploration of cosmological phase transitions as a potential explanation for the Hubble tension. By employing symbolic regression, we aim to discover novel functional forms for dark energy's equation of state, w(z), beyond traditional models. We will use datasets from Pantheon+ SN Ia, DESI BAO, and Planck CMB to conduct multi-probe consistency tests and evaluate the Bayesian evidence for these new models against the standard \u039bCDM model. This approach seeks to identify a transition redshift z* and provide evidence for new physics in cosmology.",
+        "Experiments": [
+            "Establish a baseline using \u039bCDM models to set reference metrics.",
+            "Apply symbolic regression to explore non-parametric models of w(z) using AI.",
+            "Conduct multi-probe consistency tests across SN Ia, BAO, and CMB datasets to detect transition redshifts.",
+            "Evaluate Bayesian evidence and consistency across probes to validate potential phase transitions."
+        ],
+        "Risk Factors and Limitations": [
+            "Potential for overfitting in symbolic regression models, requiring rigorous validation techniques.",
+            "Computational demands of Bayesian model comparisons may necessitate optimization efforts.",
+            "Interpreting symbolic regression outcomes could be challenging, necessitating robust validation."
+        ]
+    },
+    {
+        "Name": "symbolic_regression_phase_transition",
+        "Title": "Unconstrained Symbolic Regression for Phase Transition Detection in Cosmology",
+        "Short Hypothesis": "Symbolic regression can uncover novel functional forms for dark energy evolution, potentially revealing cosmological phase transitions as a solution to the Hubble tension.",
+        "Related Work": "Previous studies have explored phase transitions in cosmology using specific theoretical models, such as ultralight scalars or primordial magnetic fields. However, the application of symbolic regression to discover functional forms of dark energy models directly from data remains underexplored, offering a less constrained approach to the problem.",
+        "Abstract": "This research proposes the use of symbolic regression to explore potential phase transitions in dark energy evolution as an explanation for the Hubble tension. Unlike traditional methods which rely on predefined theoretical models, symbolic regression allows the data to guide the discovery of novel functional forms for the dark energy equation of state, w(z). By leveraging datasets such as Pantheon+ SN Ia, DESI BAO, and Planck CMB, this approach aims to identify transition redshifts and evaluate their consistency across multiple probes. Key evaluation metrics include Bayesian evidence, model likelihood improvements, and multi-probe consistency, providing a new avenue for understanding cosmological dynamics.",
+        "Experiments": [
+            "Establish a baseline using \u039bCDM models for reference metrics.",
+            "Apply symbolic regression to explore non-parametric models of w(z) using AI.",
+            "Conduct consistency tests across SN Ia, BAO, and CMB datasets to detect transition redshifts.",
+            "Evaluate Bayesian evidence and consistency across probes to validate potential phase transitions."
+        ],
+        "Risk Factors and Limitations": [
+            "Potential for overfitting in symbolic regression models, requiring rigorous validation techniques.",
+            "Computational demands of Bayesian model comparisons may necessitate optimization efforts.",
+            "Interpreting symbolic regression outcomes could be challenging, necessitating robust validation."
+        ]
+    }
+]

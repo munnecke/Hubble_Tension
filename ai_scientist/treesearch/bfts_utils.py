@@ -61,10 +61,23 @@ def edit_bfts_config_file(config_path: str, idea_dir: str, idea_path: str) -> st
     config["desc_file"] = idea_path
     config["workspace_dir"] = idea_dir
 
-    # make an empty data directory
-    data_dir = osp.join(idea_dir, "data")
-    os.makedirs(data_dir, exist_ok=True)
-    config["data_dir"] = data_dir
+    # Resolve data directory: preserve the configured data_dir (real data) as an absolute
+    # path so prep_agent_workspace copies the real files into input/.  Only fall back to
+    # creating an empty placeholder directory if no data_dir is configured.
+    existing_data_dir = config.get("data_dir")
+    if existing_data_dir:
+        abs_data_dir = osp.abspath(existing_data_dir)
+        if osp.isdir(abs_data_dir):
+            config["data_dir"] = abs_data_dir
+        else:
+            raise RuntimeError(
+                f"data_dir '{existing_data_dir}' (resolved: '{abs_data_dir}') does not exist. "
+                "Fix data_dir in bfts_config.yaml before running — DO NOT proceed without real data."
+            )
+    else:
+        data_dir = osp.join(idea_dir, "data")
+        os.makedirs(data_dir, exist_ok=True)
+        config["data_dir"] = data_dir
 
     # make an empty log directory
     log_dir = osp.join(idea_dir, "logs")

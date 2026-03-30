@@ -1,0 +1,77 @@
+# bfts_config.yaml — M4 Pro (64GB, 8 P-cores, 16-core GPU) tuned
+# Hubble Tension Phase Transition project
+# Place this file in the AI-Scientist-v2 root, replacing the default.
+
+data_dir: "data"
+preprocess_data: False
+goal: null
+eval: null
+log_dir: logs
+workspace_dir: workspaces
+copy_data: True
+exp_name: hubble_tension
+
+# ── Code execution ────────────────────────────────────────────────────────────
+exec:
+  timeout: 7200          # 2 hours — MCMC + nested sampling runs are slow; default 3600 is too short
+  agent_file_name: runfile.py
+  format_tb_ipython: False
+  generate_report: True
+
+# ── Final report model ────────────────────────────────────────────────────────
+report:
+  model: gpt-4o-2024-11-20
+  temp: 1.0
+
+experiment:
+  num_syn_datasets: 1
+
+debug:
+  stage4: False
+
+# ── Agent / tree search ───────────────────────────────────────────────────────
+agent:
+  type: parallel
+  num_workers: 8         # ← was 4. Match your 8 P-cores exactly.
+                         #   Each worker = one parallel tree node executing.
+                         #   8 workers means 8 model variants tested simultaneously.
+
+  stages:
+    stage1_max_iters: 24  # ← was 20. More exploration in Stage 1 (baseline model variants)
+    stage2_max_iters: 16  # ← was 12. More hyperparameter tuning (z* grid, Δz width)
+    stage3_max_iters: 16  # ← was 12. More research agenda iterations
+    stage4_max_iters: 20  # ← was 18. More write-up refinement passes
+
+  steps: 8               # ← was 5. More improvement iterations per node.
+
+  k_fold_validation: 1   # keep disabled — we use BIC/chi² not CV score
+  
+  multi_seed_eval:
+    num_seeds: 3         # keep at 3 (standard)
+
+  expose_prediction: False
+  data_preview: False    # set True if you want agents to inspect data shape first
+
+# ── LLM: coding agent ─────────────────────────────────────────────────────────
+code:
+  model: claude-sonnet-4-20250514   # best available Claude; change to claude-opus-4-6 for max quality
+  temp: 1.0
+  max_tokens: 16000      # ← was 12000. Cosmology code is verbose (MCMC setup, plotting)
+
+# ── LLM: feedback / evaluation ────────────────────────────────────────────────
+feedback:
+  model: gpt-4o-2024-11-20
+  temp: 0.5
+  max_tokens: 8192
+
+vlm_feedback:
+  model: gpt-4o-2024-11-20
+  temp: 0.5
+  max_tokens: null
+
+# ── Tree search hyperparams ───────────────────────────────────────────────────
+search:
+  max_debug_depth: 4     # ← was 3. Cosmology code has complex dependencies worth retrying
+  debug_prob: 0.5
+  num_drafts: 8          # ← was 3. Match num_workers — generates 8 independent root nodes
+                         #   in Stage 1, one per P-core. More diverse starting hypotheses.
